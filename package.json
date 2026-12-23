@@ -1,0 +1,1 @@
+{"name":"boki-local-preview","private":true,"scripts":{"start":"node demo/server.cjs","test":"node --test demo/test.cjs"},"engines":{"node":">=22.13"},"dependencies":{"playwright":"1.62.1","pdfjs-dist":"5.6.205","@napi-rs/canvas":"0.1.100"}}

@@ -5,3 +5,9 @@
 .openai/
 node_modules/
 *.log
+
+# Local test output and user material
+shots/
+**/uploads/
+*.pdf
+demo/system-prompt.md

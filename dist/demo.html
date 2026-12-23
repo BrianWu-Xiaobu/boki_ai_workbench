@@ -1,0 +1,32 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>企业预调 · BOKI AI</title><link rel="icon" href="assets/logo.png"><link rel="stylesheet" href="workspace.css"><link rel="stylesheet" href="demo.css"><script defer src="report-ui.js"></script><script defer src="ui.js"></script></head>
+<body>
+<header><a class="brand" href="#" id="logo"><span class="brand-icon"><img src="assets/logo.png" alt=""></span>BOKI AI</a><span class="split"></span><span>企业预调</span><span class="grow"></span><span class="status" id="status">连接本机服务</span></header>
+<main>
+<section id="home">
+<div class="intro"><h1>开始企业预调</h1><p>整理经营数据，核对关键指标，为下一次企业访谈做好准备。</p></div>
+<div class="grid">
+<form class="panel form" novalidate>
+<div class="line"><b>企业资料</b><span class="sub">至少提供一项</span></div>
+<label for="link">水母报告链接</label>
+<div class="urlbox"><span data-icon="Link2"></span><input type="url" id="link" name="link" placeholder="粘贴水母报告分享链接" autocomplete="off" spellcheck="false"><button type="button" id="paste" class="link">粘贴</button></div>
+<div class="hint">自动读取基本信息、纳税、发票和供应商 4 个栏目</div>
+<label for="file">企查查企业报告 <small>选填</small></label>
+<div class="drop" id="drop"><input type="file" id="file" accept=".pdf,application/pdf"><span data-icon="CloudUpload"></span><div><strong id="filename">点击上传或拖入 PDF</strong><small id="size">仅文字版 PDF，最大 20 MB</small></div><button id="remove" type="button" hidden aria-label="移除文件" data-icon="X"></button></div>
+<div class="line format"><span>下载格式</span><div class="seg"><label><input type="radio" name="format" value="html" checked><span>HTML</span></label><label><input type="radio" name="format" value="pdf"><span>PDF</span></label></div></div>
+<label class="auth"><input type="checkbox" id="auth" name="auth" value="yes">我已获得该企业授权，可用于本次预调</label>
+<div id="error" role="alert"></div><button class="action" id="submit" disabled>开始分析 <span data-icon="ArrowRight"></span></button>
+</form>
+<aside><section class="panel preview"><div class="illus" aria-hidden="true">
+<svg viewBox="0 0 350 184" fill="none"><defs><linearGradient id="paper" x2="0.9" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#eeedff"/></linearGradient><linearGradient id="purple" x2="0.9" y2="1"><stop stop-color="#ada0ff"/><stop offset="1" stop-color="#5045d5"/></linearGradient></defs>
+<g transform="translate(175 102) rotate(-10)"><rect x="-60" y="-73" width="145" height="157" rx="13" fill="#c5bfff" transform="rotate(22)"/><rect x="-63" y="-76" width="144" height="164" rx="12" fill="#aba1ff" transform="rotate(14)"/>
+<rect x="-72" y="-81" width="144" height="170" rx="12" fill="url(#paper)"/><rect x="-54" y="-63" width="15" height="15" rx="4" fill="url(#purple)"/><path d="M-30 -59H16 M-30 -52H-2" stroke="#b8b3e9" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M-52 -33H49 M-52 -23H16 M-52 56H48 M-52 66H-10" stroke="#deddf6" stroke-width="5" stroke-linecap="round"/>
+<g fill="url(#purple)"><rect x="-52" y="18" width="15" height="22" rx="3"/><rect x="-30" y="7" width="15" height="33" rx="3"/><rect x="-8" y="14" width="15" height="26" rx="3"/><rect x="14" y="0" width="15" height="40" rx="3"/><rect x="36" y="-13" width="15" height="53" rx="3"/></g></g>
+<g transform="translate(245 110) rotate(12)"><rect width="80" height="66" x="-40" y="-33" rx="13" fill="white"/><circle r="19" stroke="#dad9fc" stroke-width="10"/><circle r="19" stroke="#7465ed" stroke-width="10" stroke-dasharray="80 120" transform="rotate(-90)"/></g>
+<path d="M69 46L73 58L85 62L73 66L69 78L65 66L53 62L65 58Z M272 30L275 38L283 41L275 44L272 52L269 44L261 41L269 38Z" fill="#fff"/></svg></div>
+<div class="previewcopy"><h2>企业预调报告</h2><p>查看指标来源和计算过程，了解资料缺口与建议追问的问题。</p><button id="sample" class="link">查看虚构示例报告 <span data-icon="ArrowUpRight"></span></button></div></section>
+<div class="notice"><span data-icon="ShieldCheck"></span><div><strong>本机规则分析</strong><p>不调用外部模型。水母链接仅用于访问报告。结果在本机内存中最多保留 24 小时，服务关闭后清除。</p></div></div></aside></div></section>
+<section id="busy" hidden class="panel center"><span data-icon="ScanLine"></span><h2 id="stage" role="status"></h2><progress max="100"></progress><p>可切换到其他页面，返回本标签页查看结果。</p></section>
+<section id="failed" hidden class="panel center"><h2>分析未完成</h2><p id="why" role="alert"></p><div class="actions"><button data-home>返回修改</button><button id="fallback" hidden>仅用企查查继续</button><button data-retry>重新分析</button></div></section>
+<section id="result" hidden><div class="actions tools"><button data-home><span data-icon="ArrowLeft"></span>新建预调</button><button id="clear">清除本次结果</button><span class="grow"></span><button data-retry>重新分析</button><button data-export="html">下载 HTML</button><button data-export="pdf">下载 PDF</button></div><div id="report"></div></section>
+</main><div id="toast" role="status" hidden></div></body></html>
