@@ -1,4 +1,6 @@
-// User documents live only in this tab. Never write them to the demo record store.
+// Cloud reports are scoped to the signed-in member. The demo store never holds them.
+const pilot = document.documentElement.hasAttribute("data-pilot");
+let pilotUser = "", pilotModel = "";
 const localReports = new Map();
 const companies = [
   {
@@ -63,7 +65,7 @@ function pruneExpired() {
   if (expired) {
     if (active?.real && !localReports.has(active.id)) {
       home();
-      toast("本机报告已过期。");
+      toast("报告已过期。");
     } else if (!active && screen !== "home") listRows();
     else if (!active && screen === "home" && $("#localRows"))
       $("#localRows").innerHTML = localRows();

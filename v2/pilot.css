@@ -1,0 +1,124 @@
+.entry {
+  margin: 0;
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(ellipse at 12% 0%, #d9e9ff, transparent 62%),
+    linear-gradient(135deg, #f6faff 35%, #ece8ff);
+}
+.entry main {
+  width: min(100%, 458px);
+  padding: clamp(24px, 5vw, 44px);
+  background: #ffffffef;
+  border-radius: 26px;
+  box-shadow: 0 24px 84px #3b377519;
+  border: 1px solid white;
+}
+.entry-brand {
+  display: flex;
+  align-items: center;
+  font-size: 19px;
+  font-weight: 800;
+  gap: 10px;
+}
+.entry-brand .logo {
+  width: 38px;
+  height: 38px;
+}
+.entry-brand small {
+  margin-left: auto;
+  padding: 3px 11px;
+  border-radius: 20px;
+  background: var(--light);
+  color: var(--deep);
+  font-size: 12px;
+}
+.entry h1 {
+  font-size: clamp(22px, 5vw, 28px);
+  letter-spacing: -0.03em;
+  margin: 35px 0 4px;
+}
+.entry p,
+.entry small {
+  color: #63657d;
+  margin: 0;
+  line-height: 1.85;
+}
+.entry form {
+  margin: 30px 0 0;
+}
+.entry label {
+  display: block;
+  font-weight: 600;
+}
+.entry .field {
+  margin: 9px 0 16px;
+  width: 100%;
+  height: 48px;
+  font-size: 16px;
+}
+.entry button {
+  width: 100%;
+  height: 48px;
+}
+.entry #error {
+  color: #ad2f49;
+  min-height: 32px;
+  font-size: 13px;
+}
+.pilot-ai textarea {
+  width: 100%;
+  min-height: 96px;
+  resize: vertical;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+.pilot-ai label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  color: #535471;
+  line-height: 1.7;
+  margin: 14px 0;
+}
+.pilot-ai input {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--violet);
+}
+.pilot-ai .sources {
+  border-left: 3px solid #7964ef;
+  padding-left: 12px;
+  font-size: 13px;
+  color: #575976;
+  margin: 14px 0;
+}
+.pilot-ai .sources p {
+  margin: 4px 0;
+}
+html[data-pilot] .local-record h3 {
+  overflow-wrap: anywhere;
+}
+html[data-pilot] .local-record .grow {
+  min-width: 0;
+}
+html[data-pilot] .local-record p {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+html[data-pilot] .local-record .actions {
+  flex-wrap: wrap;
+}
+@media (max-width: 640px) {
+  html[data-pilot] .local-record {
+    flex-wrap: wrap;
+  }
+  html[data-pilot] .local-record .grow {
+    flex-basis: 100%;
+  }
+}

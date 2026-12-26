@@ -53,7 +53,8 @@ function renderReport(d,print=false){
   const who=client?'客户':'供应商',k=client?3:10,tab=tableOf('供应商信息',new RegExp(who+'名称'));
   const idx=key=>tab[0]?.findIndex(x=>x.includes(key)),rows=tab.slice(1,k+1);
   const names=rows.map(r=>r[idx(who+'名称')]),v=rows.map(r=>number(r[idx('金额占比')]));
-  const same=new Set(names.map(x=>String(x||'').replace(/\s/g,'').replace(/（/g,'(').replace(/）/g,')'))).size!==names.length;
+  const allNames=tab.slice(1).map(r=>r[idx(who+'名称')]).filter(x=>x&&!/^(--|—|暂无|未知|未提供)/.test(x));
+  const same=new Set(allNames.map(x=>String(x||'').replace(/\s/g,'').replace(/（/g,'(').replace(/）/g,')'))).size!==allNames.length;
   const sum=Math.round(v.reduce((a,b)=>a+b,0)*1e6)/1e6;
   const ok=rows.length===k&&!same&&names.every(x=>x&&!/^(--|—|暂无|未知|未提供)/.test(x))&&v.every((x,i)=>x!=null&&x>=0&&x<=100&&number(rows[i][idx('排名')])===i+1)&&sum<=100;
   const top=ok?sum:null;parties.push(top);
@@ -157,5 +158,5 @@ function renderReport(d,print=false){
  section('governance','股权与治理',control?'按资料披露的控制关系展示。':'现有持股信息不足以认定最终实际控制人。','<div class="bento">'+governance+'</div>')+
  section('financing','对融资的影响','','<div class="ledger">'+ledger(true,plus)+ledger(false,minus)+'</div>')+
  section('next','进入下一步前<br>需优先核实','','<div class="checks">'+checks+'</div>')+appendix+
- '<footer class="gut"><div class="in">依据'+esc(sources)+'。月均开票、集中度、负债及权益等计算项按展示精度舍入。报告由本机规则生成，未经企业访谈核实，不构成授信意见或融资承诺。</div></footer></div>';
+ '<footer class="gut"><div class="in">依据'+esc(sources)+'。月均开票、集中度、负债及权益等计算项按展示精度舍入。报告由规则核算生成，未经企业访谈核实，不构成授信意见或融资承诺。</div></footer></div>';
 }

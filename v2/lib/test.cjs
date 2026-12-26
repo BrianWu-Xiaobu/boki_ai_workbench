@@ -118,3 +118,19 @@ test("v2 报告的依据、重复客户和资料缺口", () => {
   assert(sparse.includes("未包含水母报告数据"));
   assert(!/undefined|NaN|Infinity/.test(sparse));
 });
+test("跨页长记录和表外同名客户", () => {
+  const d = parsePages([
+    "企查查\n企业名称：青穗仪器制造有限公司",
+    "目录\n行政处罚……2",
+    "行政处罚（0）\n经营异常（5）\n第1项\n第2项\n第3项\n第4项",
+    "第5项跨页",
+  ]);
+  assert(d.extracts.some((e) => e.page === 3 && e.text.includes("第4项")));
+  assert(d.extracts.some((e) => e.page === 4 && e.text.includes("第5项跨页")));
+  const input = sample(),
+    t = input.tabs[3].tables[1];
+  t[4][1] = t[1][1];
+  const result = build(input);
+  assert(!result.metrics.some((m) => m.label === "前三大客户占比"));
+  assert(result.gaps.some((x) => x.includes("同名")));
+});

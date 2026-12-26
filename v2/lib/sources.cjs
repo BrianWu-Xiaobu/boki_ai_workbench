@@ -239,27 +239,50 @@ function parsePages(pages) {
   const extracts = [];
   const header =
     /(?:失信被执行人|被执行人|限制高消费|终本案件|裁判文书|司法案件|行政处罚|经营异常|严重违法|税收违法|股权冻结|股权出质|变更记录|实际控制人|股东信息|动产抵押|对外担保|土地抵押|惩戒名单)/;
+  let continuation = null;
   for (let i = 0; i < pages.length; i++) {
     const lines = pages[i]
       .split("\n")
       .map((x) => x.trim())
       .filter(Boolean);
-    if (lines.slice(0, 3).some((x) => /^目\s*录$/.test(x))) continue;
-    for (let j = 0; j < lines.length; j++) {
-      const title = lines[j]
+    if (lines.slice(0, 3).some((x) => /^目\s*录$/.test(x))) {
+      continuation = null;
+      continue;
+    }
+    // Keep a separate, traceable excerpt for each page. Never infer event counts from headings.
+    let group = null;
+    for (const line of lines) {
+      const title = line
         .replace(/^\s*\d+(?:\.\d+)*[、.\s]*/, "")
         .replace(/\s/g, "");
-      if (/[.·…]{3}/.test(title) || title.search(header) !== 0) continue;
-      const topic =
-        topics.find(([, re]) => re.test(title))?.[0] || "司法与执行";
-      let end = j + 1;
-      while (end < lines.length && end < j + 4 && !header.test(lines[end]))
-        end++;
-      const text = clean(
-        [title, ...lines.slice(j + 1, end)].join(" ").slice(0, 260),
-      );
-      extracts.push({ topic, page: i + 1, text });
+      if (/[.·…]{3}/.test(title)) continue;
+      if (title.search(header) === 0) {
+        continuation =
+          topics.find(([, re]) => re.test(title))?.[0] || "司法与执行";
+        group = { topic: continuation, page: i + 1, parts: [title] };
+        extracts.push(group);
+      } else if (
+        /^(?:第[一二三四五六七八九十0-9]+[章节]|[一二三四五六七八九十]+、|\d+\.\d+\s+[^\d])/.test(
+          line,
+        )
+      ) {
+        continuation = group = null;
+      } else if (continuation) {
+        if (!group) {
+          group = {
+            topic: continuation,
+            page: i + 1,
+            parts: ["上页后续文字（归属待核）"],
+          };
+          extracts.push(group);
+        }
+        group.parts.push(line);
+      }
     }
+  }
+  for (const item of extracts) {
+    item.text = clean(item.parts.join(" "));
+    delete item.parts;
   }
   return {
     name,

@@ -46,7 +46,7 @@ function head(page) {
      ),
    )
    .join("")}</nav>
- <div class="right">${btn("about", "<i></i>本机处理", "mode")}${btn("help", I("circle-help", 20), "icon", "使用帮助")}<em></em>${btn("profile", "林", "avatar", "林顾问 · 本地工作区")}</div></div>`;
+ <div class="right">${btn("about", pilot ? "<i></i>邀请内测" : "<i></i>本机处理", "mode")}${btn("help", I("circle-help", 20), "icon", "使用帮助")}<em></em>${btn("profile", pilot ? "我" : "林", "avatar", pilot ? "我的账号" : "林顾问 · 本地工作区")}</div></div>`;
   document.body.className = page;
   window.scrollTo(0, 0);
 }
@@ -78,6 +78,7 @@ function recordCard(r) {
  <div class="rec-foot"><span>${I("clock-3", 14)}${r.time}</span>${btn("record:" + r.id, (fail ? "继续预调" : "查看报告") + I("arrow-right", 16), "open-card")}</div></div></article>`;
 }
 function localRows(prep = false) {
+  if (pilot) return pilotRows(prep);
   return [...localReports.values()]
     .reverse()
     .filter((r) => !keyword || r.data.name.includes(keyword))
@@ -97,7 +98,7 @@ function home() {
   attach = null;
   if (ready) navigate("");
   main.innerHTML = `<div class="sky"><div class="flight"></div></div>
- <div class="wrap desk"><section class="welcome"><h1>下午好，林顾问${stars}</h1><p>今天想了解哪家企业？</p></section>
+ <div class="wrap desk"><section class="welcome"><h1>${pilot ? "开始企业预调" : "下午好，林顾问"}${stars}</h1><p>${pilot ? "上传已授权资料，核对依据并准备面谈。" : "今天想了解哪家企业？"}</p></section>
  <section class="composer"><div class="compose-in">
  <textarea id="query" maxlength="600" rows="2" aria-label="企业名称或问题" placeholder="输入企业名称或直接提问，例如：帮我看看星汀精密"></textarea>
  <div id="attachment"></div><div class="controls">
@@ -105,11 +106,11 @@ function home() {
  ${btn("link", I("link-2", 18) + '<span>水母<span class="wide">报告</span>链接</span>', "attach")}
  ${btn("send", "开始预调" + I("arrow-up", 20), "primary send")}</div>
  </div></section>
- <div class="samples"><span>试试这样问</span>
+ <div class="samples"><span>${pilot ? "虚构示例" : "试试这样问"}</span>
  ${[
    ["message-circle-more", "帮我看看星汀精密"],
    ["shield-check", "星汀精密有被执行记录吗？"],
-   ["clipboard-list", "明天见老板，帮我准备面谈"],
+   ["clipboard-list", pilot ? "星汀面谈准备" : "明天见老板，帮我准备面谈"],
  ]
    .map(([i, t], j) => btn("sample:" + j, I(i, 16) + t, "suggest"))
    .join("")}</div>
@@ -124,6 +125,7 @@ function home() {
  ${footer()}</div>`;
   const q = $("#query");
   if (innerWidth < 721) q.placeholder = "输入企业名称，或直接提问…";
+  if (pilot) q.placeholder = "添加 PDF 或水母链接，也可以附上问题…";
   q.oninput = () => {
     $(".send").innerHTML =
       (q.value.trim()
@@ -163,6 +165,8 @@ function empty() {
   return `<div class="empty">暂无预调记录 ${btn("home", "新建预调", "text")}</div>`;
 }
 function footer() {
+  if (pilot)
+    return "<footer>邀请内测 · 资料在服务器处理 · 任务与报告最长保留 24 小时</footer>";
   return `<footer>${I("shield-check", 15)}资料在本机处理 · 仅访问授权水母链接 · 预置企业为示例</footer>`;
 }
 function historyPage(prep = false) {
@@ -294,4 +298,4 @@ dialog.onclick = (e) => {
       close();
   }
 };
-home();
+if (!pilot) home();

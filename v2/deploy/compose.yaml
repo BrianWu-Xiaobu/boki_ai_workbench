@@ -1,0 +1,50 @@
+name: boki-pilot
+services:
+  app:
+    build: ..
+    image: boki-pilot:${RELEASE:?release id required}
+    init: true
+    restart: unless-stopped
+    environment:
+      PUBLIC_ORIGIN: https://${SITE:?site required}
+      BOKI_BIND: 0.0.0.0
+      BOKI_DATA: /state
+      MODEL_KEY_FILE: /run/secrets/model
+      MODEL_BASE_URL: ${MODEL_BASE_URL:?api base required}
+      MODEL_NAME: ${MODEL_NAME:?model required}
+    volumes:
+      - /opt/boki/state:/state
+      - /opt/boki/secret/deepseek:/run/secrets/model:ro
+    read_only: true
+    tmpfs:
+      - /tmp:size=768m,mode=1777
+    shm_size: 512m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:8080/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 20s
+      start_period: 10s
+      timeout: 5s
+      retries: 3
+    logging: &logs
+      options: { max-size: "8m", max-file: "3" }
+  web:
+    image: caddy:2.11.9-alpine
+    restart: unless-stopped
+    environment:
+      SITE: ${SITE:?site required}
+    depends_on:
+      app:
+        condition: service_healthy
+    ports: ["80:80","443:443"]
+    volumes:
+      - ./${CADDY_FILE:-Caddyfile}:/etc/caddy/Caddyfile:ro
+      - /opt/boki/certs:/etc/letsencrypt:ro
+      - /opt/boki/challenges:/srv/challenges:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    logging: *logs
+volumes:
+  caddy-data:
+  caddy-config:

@@ -122,6 +122,7 @@ const assert = require("node:assert/strict");
       };
       const link = async (sn = "fixture123") => {
         await click("link");
+        assert.match(await p.locator("dialog[open]").innerText(), /授权后，本机 Chrome 会打开/);
         await p.fill(
           "#linkInput",
           "https://shuimui.szsmjr.com/#/query/result?sn=" + sn,

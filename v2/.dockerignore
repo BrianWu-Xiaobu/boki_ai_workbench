@@ -1,0 +1,15 @@
+**
+!package.json
+!package-lock.json
+!index.html
+!login.html
+!*.css
+!*.js
+!assets/
+!assets/**
+!lib/
+!lib/report.cjs
+!lib/sources.cjs
+!cloud/
+!cloud/*.cjs
+cloud/test.cjs

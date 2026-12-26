@@ -11,3 +11,9 @@ shots/
 **/uploads/
 *.pdf
 demo/system-prompt.md
+
+# Private pilot runtime, never part of the release
+v2/private/
+*.sqlite*
+*.secrets
+*invites*.csv

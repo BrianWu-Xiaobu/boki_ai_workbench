@@ -95,7 +95,7 @@ function renderOriginal() {
   const d = model.original;
   document.body.classList.add("reference");
   main.innerHTML = `<iframe title="企业预调报告" id="reference"></iframe><div class="reference-actions">
- ${btn("back", I("arrow-left", 15) + "返回")}${btn("ask", I("message-circle-more", 15) + "追问")}
+ ${btn("back", I("arrow-left", 15) + "返回")}${btn("ask", I("message-circle-more", 15) + (pilot && active.real && pilotModel ? "AI 追问" : "追问"))}
  ${btn("tab:prep", "面谈准备单")}${btn("export", I("download", 15) + "导出")}</div>`;
   const frame = $("#reference");
   frame.onload = () => {

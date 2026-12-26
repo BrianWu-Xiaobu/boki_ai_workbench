@@ -5,7 +5,10 @@
   "main": "server.cjs",
   "scripts": {
     "test": "node --test lib/test.cjs && node tools/real.cjs && node tools/check.cjs && node tools/widths.cjs && node tools/journey.cjs && node tools/gallery.cjs",
-    "start": "node server.cjs"
+    "start": "node server.cjs",
+    "pilot": "node cloud/server.cjs",
+    "test:pilot": "node --test cloud/test.cjs",
+    "pilot:admin": "node cloud/admin.cjs"
   },
   "keywords": [],
   "author": "",

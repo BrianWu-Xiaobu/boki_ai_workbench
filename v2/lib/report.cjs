@@ -179,7 +179,8 @@ function build({ tabs = [], pdf = null, sample = false, only = false }) {
       values = top.map((r) => num(r[pct]));
     const nameIndex = table?.[0].findIndex((x) => x.includes(topic + "名称"));
     const names = top.map((r) => std(r[nameIndex] || ""));
-    if (new Set(names).size !== names.length) {
+    const allNames = rows.map((r) => std(r[nameIndex] || "")).filter(valid);
+    if (new Set(allNames).size !== allNames.length) {
       gaps.push(topic + "明细存在同名记录，请核对结算主体。");
       continue;
     }

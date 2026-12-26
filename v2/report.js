@@ -18,6 +18,7 @@ function getRecord(id) {
 }
 function openRecord(id, t = "summary") {
   let r = getRecord(id);
+  if (pilot && r?.real && !r.data) return pilotOpen(id, t);
   if (!r) {
     close();
     toast("记录已清除，可在个人菜单恢复示例");
@@ -52,7 +53,7 @@ function showTab(t) {
   const { c, name } = model;
   main.innerHTML = `<div class="wrap workspace">
  <div class="crumb">${btn("back", I("arrow-left", 16) + (back === "history" ? "预调记录" : back === "interviews" ? "面谈准备" : "工作台"), "muted")}<span>/</span>${t === "prep" ? "面谈准备单" : t === "sources" ? "原始依据" : "企业预调报告"}<span class="grow"></span>${btn("reanalyze", I("refresh-cw", 15) + "重新分析", "muted")}</div>
- <div class="company"><img alt="" class="thumb theme${active.co}" src="assets/scene${active.co}.svg"><div class="grow"><h1>${c.name} <small>虚构</small></h1><p>${c.city}<span>·</span>${c.industry}<span>·</span>${name}</p></div>
+ <div class="company"><img alt="" class="thumb theme${active.co}" src="assets/scene${active.co ?? 0}.svg"><div class="grow"><h1>${c.name} <small>虚构</small></h1><p>${c.city}<span>·</span>${c.industry}<span>·</span>${name}</p></div>
  <div class="actions">${btn("ask", I("message-circle-more", 17) + "追问 BOKI", "btn")}${btn("export", I("download", 17) + "导出" + I("chevron-down", 14), "btn")}</div></div>
  <div class="tabs">${[
    ["summary", "预调报告"],
@@ -62,7 +63,7 @@ function showTab(t) {
    .map(([id, title]) => btn("tab:" + id, title, t === id ? "on" : ""))
    .join("")}</div>
  <div id="page" class="fade">${t === "prep" ? prepView() : sourcesView()}</div>
- <footer>${I("shield-check", 15)}${active.real ? "本机资料" : "虚构示例"} · ${note}</footer>
+ <footer>${I("shield-check", 15)}${active.real ? (pilot ? "授权资料" : "本机资料") : "虚构示例"} · ${note}</footer>
  </div>`;
 }
 function coverage() {
@@ -474,6 +475,7 @@ function navigate(fragment) {
   );
 }
 function restore() {
+  if (pilot && !pilotUser) return;
   restoring = true;
   close();
   const [view, id, t, ev] = location.hash.slice(1).split("/");
@@ -491,5 +493,5 @@ function restore() {
   restoring = false;
 }
 ready = true;
-if (location.hash) restore();
+if (!pilot && location.hash) restore();
 window.addEventListener("popstate", restore);

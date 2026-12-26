@@ -1,0 +1,23 @@
+{
+	default_sni {$SITE}
+	auto_https disable_redirects
+}
+:80 {
+	handle /.well-known/acme-challenge/* {
+		root * /srv/challenges
+		file_server
+	}
+	handle {
+		redir https://{$SITE}{uri} permanent
+	}
+}
+https://{$SITE} {
+	tls /etc/letsencrypt/live/{$SITE}/fullchain.pem /etc/letsencrypt/live/{$SITE}/privkey.pem
+	encode gzip zstd
+	request_body {
+		max_size 23MB
+	}
+	reverse_proxy app:8080 {
+		header_up X-Real-IP {remote_host}
+	}
+}

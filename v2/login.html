@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>进入工作台 · BOKI AI</title>
+    <link rel="icon" href="assets/logo.png" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="pilot.css" />
+    <script defer src="login.js"></script>
+  </head>
+  <body class="entry">
+    <main>
+      <div class="entry-brand">
+        <span class="logo"></span>BOKI AI <small>邀请内测</small>
+      </div>
+      <h1>进入企业预调工作台</h1>
+      <p>核对企业资料，准备面谈提纲与补件清单。</p>
+      <form id="signin">
+        <label for="code">个人邀请码</label>
+        <input
+          id="code"
+          class="field"
+          type="password"
+          placeholder="粘贴你的邀请码"
+          required
+          autocomplete="current-password"
+          maxlength="80"
+          autocapitalize="off"
+          spellcheck="false"
+        />
+        <button class="primary full" type="submit">进入工作台 →</button>
+        <p id="error" role="alert"></p>
+      </form>
+      <small
+        >邀请码是你的登录凭证，请勿转发或共用。<br />请仅上传已授权的资料，报告最长保留
+        24 小时。</small
+      >
+    </main>
+  </body>
+</html>

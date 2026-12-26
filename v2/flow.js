@@ -492,7 +492,9 @@ function finance() {
               "</div>",
           )
           .join("") +
-        btn("close", "完成", "primary"),
+        (task.withFile
+          ? btn("use:meet", "继续核对附件并准备面谈", "primary")
+          : btn("close", "完成", "primary")),
     );
   const opts = [
     ["采购原料", "日常周转", "购置设备"],
@@ -608,6 +610,7 @@ Object.assign(act, {
       $("#query").value = s;
     }
     if (attach) return realSource(s);
+    if (pilot && knownCo(s) < 0) return pilotInput(s);
     if (!s) {
       task = { s: "", kind: "report", co: -1, round: 0, spent: 0 };
       return askCompany();
@@ -708,7 +711,7 @@ Object.assign(act, {
     active.real
       ? modal(
           "使用新资料分析",
-          "<p>请返回工作台重新添加资料。本报告仍保留在本页的预调记录中。</p>" +
+          "<p>请返回工作台重新添加资料。本报告仍保留在预调记录中。</p>" +
             btn("home", "返回工作台", "primary"),
         )
       : modal(
@@ -750,6 +753,7 @@ Object.assign(act, {
     scopeCard();
   },
   ask: (warning = "") => {
+    if (pilot && active.real && pilotModel) return pilotAsk();
     modal(
       "追问 BOKI",
       `<p>${model.c.name} · 仅基于当前资料</p>${warning ? '<div class="notice">' + warning + "</div>" : ""}${options((model.water ? ["前三大客户回款要怎么问？", "年末负债是怎么算的？", "红冲意味着什么？"] : ["股东持股比例是多少？", "有被执行记录吗？", "面谈先问什么？"]).map((x) => ["follow:" + x, "message-circle-more", x]))}

@@ -1,4 +1,8 @@
-# BOKI AI 2.0 本机工作台
+# BOKI AI 2.0
+
+**邀请内测版**　见[部署与验收说明](deploy/README.md)。入口为 `npm run pilot`，与本机版独立。请保留现有本机使用方式。云端版采用 Node 24，运行 `npm run test:pilot` 可用临时数据库及模拟模型检查多账号、跨账号隔离、上传、重启和浏览器全流程。生成发布包用 `bash deploy/package.sh /tmp/boki-pilot.tar.gz`。云端账号、密钥及用户资料均不进入包内。
+
+## 本机工作台
 
 双击「启动 BOKI.command」或在此目录运行 `npm start`，进入 [本地工作台](http://127.0.0.1:4173/)。真实资料需要本地 Node 服务与 Chrome。若转移到其他电脑，需先安装 Node 22.13 或更高版本、Chrome 并运行 `npm ci`。
 

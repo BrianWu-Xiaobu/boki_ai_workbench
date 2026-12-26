@@ -56,6 +56,10 @@ $("#pdf").onchange = (e) => {
 };
 function realSource(s) {
   if (security(s)) return;
+  if (purpose(s) === "finance") {
+    task = { s, withFile: true };
+    return finance();
+  }
   if (location.protocol === "file:")
     return modal(
       "请打开本地工作台",
@@ -85,7 +89,9 @@ function realSource(s) {
         btn("close", "暂不查询", "muted cancel"),
     );
   authorizeLocal(
-    /尽调|预调|生成.*报告/.test(s) ? "report" : purpose(s) || "report",
+    /尽调|预调|生成.*报告/.test(s)
+      ? "report"
+      : purpose(s) || (pilot && pilotModel && s ? "custom" : "report"),
   );
 }
 function authorizeLocal(kind) {
@@ -100,8 +106,8 @@ function authorizeLocal(kind) {
   modal(
     "确认资料与授权",
     `<div class="quote">${file ? `<div><span>企查查 PDF</span><b>${escapeHTML(file.name)}</b></div>` : ""}${link ? "<div><span>水母报告</span><b>已添加分享链接</b></div>" : ""}</div>
- <p>${file ? "PDF 仅在本机逐页解析。" : ""}${link ? "本机 Chrome 将访问你指定的水母分享页，读取四个栏目。" : ""}${file && link ? "信用代码不一致或主体无法核实时，将停止合并。" : ""}</p>
- <p class="fine">不调用付费查询或外部模型。结果仅保留在当前页面内存中，刷新会清除。</p>
+ <p>${file ? (pilot ? "PDF 在服务器解析。" : "PDF 仅在本机逐页解析。") : ""}${link ? (pilot ? "服务器" : "本机 Chrome") + "将访问你指定的水母分享页，读取四个栏目。" : ""}${file && link ? "信用代码不一致或主体无法核实时，将停止合并。" : ""}</p>
+ <p class="fine">${pilot ? "原文件和链接仅用于排队与解析，处理结束后清除。提取内容和报告最多保留 24 小时。AI 分析需另行授权。" : "不调用付费查询或外部模型。结果仅保留在当前页面内存中，刷新会清除。"}</p>
  <label class="consent"><input type="checkbox" id="authorized"> 我已获得企业授权，可使用上述资料</label>
  ${btn("readDocs", title, "primary full")}${btn("close", "返回修改", "muted cancel")}`,
     "real-authorization",
@@ -119,6 +125,7 @@ function cancelReading() {
 }
 async function readDocs(onlyPDF = false) {
   if (!attach || reading) return;
+  if (pilot) return pilotRead(onlyPDF, pendingKind);
   const ctl = (reading = new AbortController()),
     form = new FormData();
   form.set("auth", "yes");
@@ -228,7 +235,9 @@ function prepareLocal(d) {
   const c = {
     name: escapeHTML(d.name),
     short: escapeHTML(d.name),
-    city: escapeHTML(field(/所属地区|所在城市/)?.v || "本机资料"),
+    city: escapeHTML(
+      field(/所属地区|所在城市/)?.v || (pilot ? "授权资料" : "本机资料"),
+    ),
     industry: escapeHTML(field(/行业分类/)?.v || "行业未提供"),
     date: escapeHTML(dt),
   };
@@ -597,7 +606,7 @@ Object.assign(act, {
   link: () => {
     modal(
       "添加水母报告链接",
-      '<p>授权后，本机 Chrome 会打开指定的水母分享页。可与企查查 PDF 同时提交。</p><input type="url" class="field" id="linkInput" placeholder="粘贴完整的水母分享链接" autocomplete="off"><div id="linkError" class="error" role="alert"></div>' +
+      `<p>授权后，${pilot ? "服务器" : "本机 Chrome "}会打开指定的水母分享页。可与企查查 PDF 同时提交。</p><input type="url" class="field" id="linkInput" placeholder="粘贴完整的水母分享链接" autocomplete="off"><div id="linkError" class="error" role="alert"></div>` +
         btn("addLink", "添加链接", "primary"),
     );
     fieldEnter("#linkInput", "addLink");
