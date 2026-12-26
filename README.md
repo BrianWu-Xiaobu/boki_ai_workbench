@@ -1,9 +1,6 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/logo-dark.png">
-  <img src="docs/readme/logo.png" alt="BOKI 纸翼猫头鹰" width="180">
-</picture>
+<img src="docs/readme/black-cat.png" alt="BOKI AI 黑猫标志" width="225">
 
 # BOKI AI · 企业预调工作台
 
@@ -142,4 +139,4 @@ npm run test:pilot
 
 ## 📄 使用与许可
 
-项目未声明开源许可。使用代码、品牌和 MiSans 字体前请分别确认授权。README 的纸翼猫头鹰仅用于仓库介绍。Lucide 图标许可见 [1.0](demo/LUCIDE-LICENSE.txt) 和 [2.0](v2/assets/LICENSE-lucide.txt)。
+项目未声明开源许可。使用代码、品牌和 MiSans 字体前请分别确认授权。黑猫标志仅用于本仓库的 README。Lucide 图标许可见 [1.0](demo/LUCIDE-LICENSE.txt) 和 [2.0](v2/assets/LICENSE-lucide.txt)。
